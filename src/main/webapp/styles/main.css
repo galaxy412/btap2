@@ -1,24 +1,33 @@
-body { 
+body {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11pt;
-    margin-left: 2em;
-    margin-right: 2em;
+    margin: 20px;
 }
-h1 { 
-    color: teal;
+
+h1 {
+    color: teal; 
+    font-size: 1.5em;
 }
-label {
-    float: left;
-    width: 6em;
-    margin-bottom: 0.5em;
+
+table {
+    border-collapse: collapse;
+    width: 600px;
+    border: 1px solid black;
 }
-input[type="text"], input[type="email"] {
-    width: 15em;
-    margin-left: 0.5em;    
-    margin-bottom: 0.5em;
+
+th, td {
+    padding: 5px 10px;
+    border: 1px solid black;
 }
-br {
-    clear: both;
+
+th {
+    text-align: left;
+    background-color: white;
 }
-#submit {
-    margin-left: 0.5em; }
+
+.right {
+    text-align: right;
+}
+
+input[type="submit"] {
+    margin-left: 10px;
+}
