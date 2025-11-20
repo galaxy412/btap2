@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
 package murach.email;
 
 import java.io.IOException;
@@ -11,67 +7,65 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-// Import các lớp kinh doanh và dữ liệu
 import murach.business.User;
-//import murach.data.UserDB;
+// import murach.data.UserDB;
 
-
-/**
- *
- * @author Admin
- */
 @WebServlet(name = "EmailListServlet", urlPatterns = {"/emailList"}) 
 public class EmailListServlet extends HttpServlet {
 
-    /**
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
-     * methods.
-     *
-     * @param request servlet request
-     * @param response servlet response
-     * @throws ServletException if a servlet-specific error occurs
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
+        // Mặc định quay về index nếu không có action
         String url = "/index.html";
 
-        // get current action
+        // Lấy hành động hiện tại
         String action = request.getParameter("action");
         if (action == null) {
-            action = "join";  // default action
+            action = "join";  // hành động mặc định
         }
-        // perform action and set URL to appropriate page
+
         if (action.equals("join")) {
-            url = "/index.html";    // the "join" page
+            url = "/index.html";    
         }
         else if (action.equals("add")) {                
-            // get parameters from the request
+            // 1. Lấy tất cả tham số từ request (CẬP NHẬT PHẦN NÀY)
             String firstName = request.getParameter("firstName");
             String lastName = request.getParameter("lastName");
             String email = request.getParameter("email");
+            String heardFrom = request.getParameter("heardFrom");
+            String updates = request.getParameter("updates");
+            String contactVia = request.getParameter("contactVia");
 
-            // store data in User object and save User object in db
-            User user = new User(firstName, lastName, email);
-//            UserDB.insert(user);
+            // Xử lý checkbox "updates": nếu check thì là "Yes", không thì là "No"
+            if (updates == null) {
+                updates = "No";
+            } else {
+                updates = "Yes";
+            }
+
+            // 2. Tạo đối tượng User với đầy đủ thông tin
+            User user = new User(firstName, lastName, email, heardFrom, updates, contactVia);
             
-            // set User object in request object and set URL
+            // UserDB.insert(user); // Tạm thời comment database
+            
+            // 3. Gán user vào request
             request.setAttribute("user", user);
-            url = "/thanks.jsp";   // the "thanks" page
+            
+            // 4. Chuyển hướng đến trang survey.jsp theo yêu cầu đề bài
+            url = "/survey.jsp";   
         }
         
-        // forward request and response objects to specified URL
         getServletContext()
             .getRequestDispatcher(url)
             .forward(request, response);
-  
     }    
+    
     @Override
     protected void doGet(HttpServletRequest request, 
                          HttpServletResponse response) 
                          throws ServletException, IOException {
         doPost(request, response);
     }    
-
 }
